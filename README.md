@@ -18,6 +18,7 @@ Unknown extensions and files without a matching rule are placed in `Others`.
 - Case-insensitive extension matching
 - `--dry-run` mode to preview changes
 - Duplicate filename handling with `name(1).ext`, `name(2).ext`, ...
+- Configurable conflict handling with `--conflict=rename|skip|overwrite`
 - Ignores subdirectories while scanning
 
 ## Supported Mappings
@@ -61,6 +62,18 @@ Preview changes without moving files:
 
 ```bash
 ./filesort /path/to/target --dry-run
+```
+
+Skip files when the destination already exists:
+
+```bash
+./filesort /path/to/target --conflict=skip
+```
+
+Overwrite existing files in the destination folder:
+
+```bash
+./filesort /path/to/target --conflict=overwrite
 ```
 
 ## Demo Helpers
